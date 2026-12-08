@@ -43,3 +43,14 @@ insert into public.event_sources (university, source_name, source_url) values
 ('Eskişehir Osmangazi Üniversitesi','ESOGÜ SKS Etkinlikler','https://sks.ogu.edu.tr/Etkinlik/Index'),
 ('Eskişehir Teknik Üniversitesi','ESTÜ Etkinlikler','https://eskisehir.edu.tr/tr/Etkinlik')
 on conflict (source_url) do nothing;
+
+-- Başvuru güvenliği: öğrenci yalnızca kendisi adına, yayındaki etkinliğe,
+-- başlangıç durumu pending olacak şekilde başvuru oluşturabilir.
+drop policy if exists "Öğrenci kendi adına başvuru yapabilir" on public.applications;
+create policy "Öğrenci kendi adına başvuru yapabilir"
+on public.applications for insert to authenticated
+with check (
+  (select auth.uid()) = user_id
+  and status = 'pending'
+  and exists (select 1 from public.events e where e.id = event_id and e.approval_status = 'published')
+);
