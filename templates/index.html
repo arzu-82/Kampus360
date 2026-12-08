@@ -10,7 +10,7 @@
 </head>
 <body>
 <header class="header"><a class="logo" href="/"><span class="logo-mark">K</span><span>kampüs<span class="logo-accent">360</span></span></a>
-<nav><a href="#etkinlikler">Etkinlikler</a><a href="#universiteler">Üniversiteler</a><a href="#nasil-calisir">Nasıl çalışır?</a><a class="nav-button" href="#etkinlikler">Keşfet <b>↗</b></a></nav></header>
+<nav><a href="#etkinlikler">Etkinlikler</a><a href="#universiteler">Üniversiteler</a><a href="#nasil-calisir">Nasıl çalışır?</a><a href="/hesap">Giriş / Kayıt</a><a class="nav-button" href="/hesabim">Hesabım <b>↗</b></a></nav></header>
 <main>
 <section class="hero">
  <div class="hero-glow"></div><div class="hero-content">
@@ -37,7 +37,7 @@
   <div class="event-card-top"><span class="category">{{ event.category or "Kampüs" }}</span><span class="event-index">{{ "%02d"|format(loop.index) }}</span></div>
   <div class="event-university">{{ event.university or "Eskişehir Üniversiteleri" }}</div><h3>{{ event.title }}</h3><p>{{ event.description or "" }}</p>
   <div class="event-details"><span>⌖ {{ event.location or "Konum bilgisi için kaynağa bakın" }}</span><span>◷ {{ event.event_date }}</span></div>
-  <div class="event-actions">{% if event.registration_url %}<a href="{{ event.registration_url }}" target="_blank" rel="noopener noreferrer" class="event-apply">Başvuru / Kayıt ↗</a>{% elif event.source_url %}<a href="{{ event.source_url }}" target="_blank" rel="noopener noreferrer" class="event-apply">Etkinlik detayları ↗</a>{% else %}<span class="event-apply disabled">Başvuru bilgisi bekleniyor</span>{% endif %}</div>
+  <div class="event-actions">{% if event.registration_type == "platform" and event.id is number %}<a href="/hesap?event={{ event.id }}" class="event-apply">Kampüs360 ile başvur ↗</a>{% elif event.registration_url %}<a href="{{ event.registration_url }}" target="_blank" rel="noopener noreferrer" class="event-apply">Başvuru / Kayıt ↗</a>{% elif event.source_url %}<a href="{{ event.source_url }}" target="_blank" rel="noopener noreferrer" class="event-apply">Etkinlik detayları ↗</a>{% else %}<span class="event-apply disabled">Başvuru bilgisi bekleniyor</span>{% endif %}</div>
  </article>
  {% else %}<div class="empty-state"><div class="empty-symbol">✳</div><h3>Etkinlikler burada buluşacak.</h3><p>Üniversitelerin doğrulanmış etkinlikleri sisteme eklendikçe bu alanda listelenecek. Şimdilik resmî takvimleri ziyaret edebilirsin.</p></div>{% endfor %}
  </div>
