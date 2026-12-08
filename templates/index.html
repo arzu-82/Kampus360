@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body data-supabase-url="{{ supabase_url }}" data-supabase-key="{{ supabase_key }}">
 <header class="header"><a class="logo" href="/"><span class="logo-mark">K</span><span>kampüs<span class="logo-accent">360</span></span></a>
 <nav><a href="#etkinlikler">Etkinlikler</a><a href="#universiteler">Üniversiteler</a><a href="#nasil-calisir">Nasıl çalışır?</a><a href="/hesap">Giriş / Kayıt</a><a class="nav-button" href="/hesabim">Hesabım <b>↗</b></a></nav></header>
 <main>
@@ -37,7 +37,7 @@
   <div class="event-card-top"><span class="category">{{ event.category or "Kampüs" }}</span><span class="event-index">{{ "%02d"|format(loop.index) }}</span></div>
   <div class="event-university">{{ event.university or "Eskişehir Üniversiteleri" }}</div><h3>{{ event.title }}</h3><p>{{ event.description or "" }}</p>
   <div class="event-details"><span>⌖ {{ event.location or "Konum bilgisi için kaynağa bakın" }}</span><span>◷ {{ event.event_date }}</span></div>
-  <div class="event-actions">{% if event.registration_type == "platform" and event.id is number %}<a href="/hesap?event={{ event.id }}" class="event-apply">Kampüs360 ile başvur ↗</a>{% elif event.registration_url %}<a href="{{ event.registration_url }}" target="_blank" rel="noopener noreferrer" class="event-apply">Başvuru / Kayıt ↗</a>{% elif event.source_url %}<a href="{{ event.source_url }}" target="_blank" rel="noopener noreferrer" class="event-apply">Etkinlik detayları ↗</a>{% else %}<span class="event-apply disabled">Başvuru bilgisi bekleniyor</span>{% endif %}</div>
+  <div class="event-actions">{% if event.registration_type == "platform" and event.id is number %}<button type="button" class="event-apply platform-apply" data-event-id="{{ event.id }}">Kampüs360 ile başvur ↗</button>{% elif event.registration_url %}<a href="{{ event.registration_url }}" target="_blank" rel="noopener noreferrer" class="event-apply">Başvuru / Kayıt ↗</a>{% elif event.source_url %}<a href="{{ event.source_url }}" target="_blank" rel="noopener noreferrer" class="event-apply">Etkinlik detayları ↗</a>{% else %}<span class="event-apply disabled">Başvuru bilgisi bekleniyor</span>{% endif %}</div>
  </article>
  {% else %}<div class="empty-state"><div class="empty-symbol">✳</div><h3>Etkinlikler burada buluşacak.</h3><p>Üniversitelerin doğrulanmış etkinlikleri sisteme eklendikçe bu alanda listelenecek. Şimdilik resmî takvimleri ziyaret edebilirsin.</p></div>{% endfor %}
  </div>
@@ -49,4 +49,4 @@
 <section class="how section" id="nasil-calisir"><div class="eyebrow">KAMPÜS360 NASIL ÇALIŞIR?</div><h2>Şehrin sunduklarını<br><em>kaçırma.</em></h2><div class="steps"><div><b>01</b><h3>Keşfet</h3><p>Üniversitelerin etkinliklerini tek akışta incele.</p></div><div><b>02</b><h3>Filtrele</h3><p>Üniversiteye ve ilgi alanına göre aradığını bul.</p></div><div><b>03</b><h3>Katıl</h3><p>Etkinlik detayını ve resmî başvuru koşullarını görüntüle.</p></div></div></section>
 </main>
 <footer><a class="logo footer-logo" href="/"><span class="logo-mark">K</span><span>kampüs<span class="logo-accent">360</span></span></a><p>Eskişehir'deki öğrenci hayatı, ortak bir yerde.</p><small>© 2026 Kampüs360 · Öğrenci projesi</small></footer>
-<script src="{{ url_for('static', filename='js/main.js') }}"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="{{ url_for('static', filename='js/main.js') }}"></script></body></html>
