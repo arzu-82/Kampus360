@@ -66,8 +66,8 @@ def index():
 @app.route("/hesap")
 def account():
     return render_template("account.html",
-        supabase_url=os.getenv("SUPABASE_URL", ""),
-        supabase_key=os.getenv("SUPABASE_PUBLISHABLE_KEY", os.getenv("SUPABASE_KEY", "")),
+        supabase_url=os.getenv("SUPABASE_URL", "https://vewwftwelqkmlyfvpjwf.supabase.co"),
+        supabase_key=os.getenv("SUPABASE_PUBLISHABLE_KEY", os.getenv("SUPABASE_KEY", "sb_publishable_k-rsZmphB7Z_cWzghO3kpg__ZS1z7rG")),
         universities=UNIVERSITIES)
 
 @app.route("/hesabim")
