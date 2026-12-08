@@ -73,8 +73,8 @@ def account():
 @app.route("/hesabim")
 def dashboard():
     return render_template("dashboard.html",
-        supabase_url=os.getenv("SUPABASE_URL", ""),
-        supabase_key=os.getenv("SUPABASE_PUBLISHABLE_KEY", os.getenv("SUPABASE_KEY", "")))
+        supabase_url=os.getenv("SUPABASE_URL", "https://vewwftwelqkmlyfvpjwf.supabase.co"),
+        supabase_key=os.getenv("SUPABASE_PUBLISHABLE_KEY", os.getenv("SUPABASE_KEY", "sb_publishable_k-rsZmphB7Z_cWzghO3kpg__ZS1z7rG")))
 
 @app.route("/api/events")
 def api_events():
