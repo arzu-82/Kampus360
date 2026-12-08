@@ -1,0 +1,13 @@
+(() => {
+ const body=document.body,url=body.dataset.supabaseUrl,key=body.dataset.supabaseKey,message=document.getElementById("authMessage");
+ if(!url||!key){message.textContent="Supabase bağlantı ayarı eksik. Render ortam değişkenlerini kontrol edin.";return;}
+ const client=window.supabase.createClient(url,key),signup=document.getElementById("signupForm"),login=document.getElementById("loginForm");
+ const params=new URLSearchParams(location.search);
+ document.querySelectorAll(".auth-tab").forEach(btn=>btn.addEventListener("click",()=>{const s=btn.dataset.mode==="signup";signup.hidden=!s;login.hidden=s;document.querySelectorAll(".auth-tab").forEach(x=>x.classList.toggle("active",x===btn));message.textContent="";}));
+ signup.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(signup),full_name=String(f.get("full_name")).trim();message.textContent="Hesabın oluşturuluyor…";
+ const {data,error}=await client.auth.signUp({email:f.get("email"),password:f.get("password"),options:{data:{full_name,university:f.get("university"),department:f.get("department")}}});
+ if(error){message.textContent=error.message;return;} if(data.session){const {error:pe}=await client.from("profiles").upsert({id:data.user.id,full_name,university:f.get("university"),department:f.get("department")});if(pe){message.textContent="Hesap açıldı ancak profil kaydedilemedi: "+pe.message;return;}location.href="/hesabim";}else{message.textContent="Kayıt oluşturuldu. E-postana gelen doğrulama bağlantısına tıkla; ardından giriş yapabilirsin.";}});
+ login.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(login);message.textContent="Giriş yapılıyor…";const {data,error}=await client.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});if(error){message.textContent=error.message;return;}const m=data.user.user_metadata||{};if(m.full_name&&m.university){const {error:pe}=await client.from("profiles").upsert({id:data.user.id,full_name:m.full_name,university:m.university,department:m.department||""});if(pe){message.textContent="Giriş başarılı; profil kaydı tamamlanamadı: "+pe.message;return;}}location.href=params.get("event")?"/#etkinlikler":"/hesabim";});
+ document.getElementById("resetPassword").addEventListener("click",async()=>{const email=login.elements.email.value.trim();if(!email){message.textContent="Önce e-posta adresini yaz.";return;}const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/hesap"});message.textContent=error?error.message:"Şifre yenileme bağlantısı e-posta adresine gönderildi.";});
+ client.auth.getSession().then(({data})=>{if(data.session)location.href="/hesabim";});
+})();
