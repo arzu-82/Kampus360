@@ -1,9 +1,14 @@
-// Etkinlikler sayfaya Flask tarafından aktarılır.
-// Bu uç nokta, frontend'in backend API'sinden veri alabildiğini doğrulamak içindir.
+const filter = document.getElementById("universityFilter");
+if (filter) {
+  filter.addEventListener("change", () => {
+    const selected = filter.value;
+    document.querySelectorAll(".event-card").forEach((card) => {
+      const university = card.dataset.university || "";
+      card.hidden = Boolean(selected && university !== selected);
+    });
+  });
+}
 fetch("/api/events")
-  .then((response) => {
-    if (!response.ok) throw new Error("Etkinlik verileri alınamadı.");
-    return response.json();
-  })
-  .then((events) => console.info(`Kampüs360: ${events.length} etkinlik yüklendi.`))
-  .catch((error) => console.warn("API bağlantısı:", error.message));
+  .then((response) => { if (!response.ok) throw new Error("Etkinlik API yanıt vermedi."); return response.json(); })
+  .then((events) => console.info("Kampüs360 etkinlik API:", events.length, "kayıt"))
+  .catch((error) => console.warn(error.message));
