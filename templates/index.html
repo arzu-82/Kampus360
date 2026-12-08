@@ -1,70 +1,52 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kampüs360 - Üniversite yaşamının tamamı tek platformda.">
-  <title>Kampüs360 | Üniversite Yaşam Platformu</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kampüs360 — Eskişehir'deki tüm üniversite öğrencileri için ortak kampüs yaşam platformu.">
+  <title>Kampüs360 | Eskişehir'in Öğrenci Platformu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/">kampüs<span>360</span></a>
-    <nav>
-      <a href="#etkinlikler">Etkinlikler</a>
-      <a href="#hakkinda">Hakkında</a>
-      <a class="nav-cta" href="#etkinlikler">Keşfet</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">ÜNİVERSİTE YAŞAMININ YENİ MERKEZİ</p>
-        <h1>Kampüs hayatını<br><span>tek yerde keşfet.</span></h1>
-        <p class="hero-text">Etkinlikleri keşfet, öğrenci topluluklarını tanı ve kampüste olup bitenlerden haberdar ol.</p>
-        <a class="primary-btn" href="#etkinlikler">Etkinlikleri keşfet <span>↗</span></a>
-      </div>
-      <div class="hero-art" aria-label="Kampüs360 tanıtım görseli">
-        <div class="orb orb-one"></div><div class="orb orb-two"></div>
-        <div class="art-card">
-          <div class="art-top"><span>● ● ●</span><span>kampüs360</span></div>
-          <div class="art-number">360°</div>
-          <div class="art-caption">Kampüsün her anı,<br>herkes için.</div>
-          <div class="art-bottom"><span>KEŞFET</span><span>BAĞLAN</span><span>PAYLAŞ</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="stats" id="hakkinda">
-      <div><strong>Tek platform</strong><span>Dağınık duyurulara son</span></div>
-      <div><strong>Canlı etkinlikler</strong><span>Kampüste neler oluyor?</span></div>
-      <div><strong>Akıllı keşif</strong><span>İlgi alanlarına uygun içerikler</span></div>
-    </section>
-
-    <section class="events-section" id="etkinlikler">
-      <div class="section-heading">
-        <div><p class="eyebrow">KAMPÜSTE NELER OLUYOR?</p><h2>Yaklaşan etkinlikler</h2></div>
-        <span class="live-label"><i></i> Güncel liste</span>
-      </div>
-      <div class="event-grid">
-        {% for event in events %}
-        <article class="event-card">
-          <div class="event-meta"><span>{{ event.category or "Kampüs" }}</span><span>0{{ loop.index }}</span></div>
-          <h3>{{ event.title }}</h3>
-          <p>{{ event.description }}</p>
-          <div class="event-footer">
-            <span>⌖ {{ event.location }}</span>
-            <span>◷ {{ event.event_date }}</span>
-          </div>
-        </article>
-        {% else %}
-        <p>Henüz etkinlik bulunmuyor.</p>
-        {% endfor %}
-      </div>
-    </section>
-  </main>
-  <footer><a class="brand" href="/">kampüs<span>360</span></a><p>Üniversite hayatının tamamı tek platformda.</p><small>© 2026 Kampüs360 — Öğrenci projesi</small></footer>
-  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-</body>
-</html>
+<header class="header"><a class="logo" href="/"><span class="logo-mark">K</span><span>kampüs<span class="logo-accent">360</span></span></a>
+<nav><a href="#etkinlikler">Etkinlikler</a><a href="#universiteler">Üniversiteler</a><a href="#nasil-calisir">Nasıl çalışır?</a><a class="nav-button" href="#etkinlikler">Keşfet <b>↗</b></a></nav></header>
+<main>
+<section class="hero">
+ <div class="hero-glow"></div><div class="hero-content">
+  <div class="eyebrow"><span class="pulse"></span> ESKİŞEHİR'İN ORTAK KAMPÜS AĞI</div>
+  <h1>Üniversite hayatı<br><em>bir arada.</em></h1>
+  <p class="hero-lead">Etkinlikleri keşfet, topluluklarla tanış, başvurularını takip et. Eskişehir'deki üniversite öğrencileri için tek platform.</p>
+  <div class="hero-actions"><a class="button button-primary" href="#etkinlikler">Etkinlikleri keşfet <span>↗</span></a><a class="text-link" href="#universiteler">Üniversiteleri keşfet <span>→</span></a></div>
+  <div class="hero-note"><span class="avatars"><i>A</i><i>E</i><i>Ü</i></span><span>Üniversiteler arası, herkese açık öğrenci ağı</span></div>
+ </div>
+ <div class="hero-visual"><div class="visual-grid"></div><div class="floating-tag tag-top">✦ <span>Keşfet</span></div><div class="visual-panel">
+  <div class="panel-head"><span class="panel-dot"></span><span>KAMPÜSÜNDE BUGÜN</span><span class="panel-menu">•••</span></div>
+  <div class="visual-date">08 <small>ARALIK<br>2026</small></div><div class="visual-line"></div>
+  <div class="mini-event"><div class="mini-icon purple">✳</div><div><b>Yeni fikirler, yeni insanlar.</b><small>Etkinlikleri tek yerde takip et</small></div><span>↗</span></div>
+  <div class="mini-event"><div class="mini-icon orange">⌁</div><div><b>Üniversiteler bir arada.</b><small>Eskişehir'in her kampüsünden</small></div><span>↗</span></div>
+  <div class="panel-bottom"><span>ANADOLU</span><span>ESTÜ</span><span>ESOGÜ</span><span>+ SEN</span></div>
+ </div><div class="floating-tag tag-bottom">◉ <span>Tek şehir. Ortak kampüs.</span></div></div>
+</section>
+<section class="ticker"><span>KEŞFET</span><b>✳</b><span>BAĞLAN</span><b>✳</b><span>KATIL</span><b>✳</b><span>PAYLAŞ</span><b>✳</b><span>ESKİŞEHİR</span></section>
+<section class="section events" id="etkinlikler">
+ <div class="section-top"><div><div class="eyebrow">ŞEHRİN NABZI</div><h2>Yaklaşan etkinlikler<span>.</span></h2><p class="section-desc">Farklı kampüslerde neler oluyor? Hepsini tek yerden keşfet.</p></div><div class="event-tools"><label class="filter-label" for="universityFilter">Üniversiteye göre</label><select id="universityFilter"><option value="">Tüm üniversiteler</option>{% for university in universities %}<option value="{{ university }}">{{ university }}</option>{% endfor %}</select></div></div>
+ <div class="event-grid" id="eventGrid">
+ {% for event in events %}
+ <article class="event-card" data-university="{{ event.university or '' }}">
+  <div class="event-card-top"><span class="category">{{ event.category or "Kampüs" }}</span><span class="event-index">{{ "%02d"|format(loop.index) }}</span></div>
+  <div class="event-university">{{ event.university or "Eskişehir Üniversiteleri" }}</div><h3>{{ event.title }}</h3><p>{{ event.description or "" }}</p>
+  <div class="event-details"><span>⌖ {{ event.location or "Konum bilgisi için kaynağa bakın" }}</span><span>◷ {{ event.event_date }}</span></div>
+  <div class="event-actions">{% if event.registration_url %}<a href="{{ event.registration_url }}" target="_blank" rel="noopener noreferrer" class="event-apply">Başvuru / Kayıt ↗</a>{% elif event.source_url %}<a href="{{ event.source_url }}" target="_blank" rel="noopener noreferrer" class="event-apply">Etkinlik detayları ↗</a>{% else %}<span class="event-apply disabled">Başvuru bilgisi bekleniyor</span>{% endif %}</div>
+ </article>
+ {% else %}<div class="empty-state"><div class="empty-symbol">✳</div><h3>Etkinlikler burada buluşacak.</h3><p>Üniversitelerin doğrulanmış etkinlikleri sisteme eklendikçe bu alanda listelenecek. Şimdilik resmî takvimleri ziyaret edebilirsin.</p></div>{% endfor %}
+ </div>
+</section>
+<section class="section universities" id="universiteler"><div class="section-top"><div><div class="eyebrow">AYNI ŞEHİR, AYNI HEYECAN</div><h2>Üç kampüs değil,<br><em>tek öğrenci şehri.</em></h2><p class="section-desc">Eskişehir'de öğrenim gören her öğrenci Kampüs360 topluluğunun parçası olabilir.</p></div></div>
+ <div class="source-grid">{% for source in sources %}<a class="source-card" href="{{ source.url }}" target="_blank" rel="noopener noreferrer"><div class="source-symbol">{{ source.short[:1] }}</div><div><small>{{ source.kind }}</small><h3>{{ source.name }}</h3><span>Resmî kaynağa git ↗</span></div></a>{% endfor %}</div>
+ <p class="source-note">Etkinlik duyuruları ilgili kurumların resmî sayfalarından doğrulanır. Katılım koşulları ve başvuru bağlantıları etkinlik bazında değişebilir.</p>
+</section>
+<section class="how section" id="nasil-calisir"><div class="eyebrow">KAMPÜS360 NASIL ÇALIŞIR?</div><h2>Şehrin sunduklarını<br><em>kaçırma.</em></h2><div class="steps"><div><b>01</b><h3>Keşfet</h3><p>Üniversitelerin etkinliklerini tek akışta incele.</p></div><div><b>02</b><h3>Filtrele</h3><p>Üniversiteye ve ilgi alanına göre aradığını bul.</p></div><div><b>03</b><h3>Katıl</h3><p>Etkinlik detayını ve resmî başvuru koşullarını görüntüle.</p></div></div></section>
+</main>
+<footer><a class="logo footer-logo" href="/"><span class="logo-mark">K</span><span>kampüs<span class="logo-accent">360</span></span></a><p>Eskişehir'deki öğrenci hayatı, ortak bir yerde.</p><small>© 2026 Kampüs360 · Öğrenci projesi</small></footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script></body></html>
