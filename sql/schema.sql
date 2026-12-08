@@ -21,6 +21,7 @@ alter table public.events add column if not exists registration_type text defaul
 alter table public.events add column if not exists approval_status text default 'pending';
 alter table public.events enable row level security;
 
+drop policy if exists "Etkinlikler görüntülenebilir" on public.events;
 drop policy if exists "Yayındaki etkinlikler herkese açık" on public.events;
 create policy "Yayındaki etkinlikler herkese açık"
 on public.events for select
