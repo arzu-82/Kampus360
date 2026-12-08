@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kampüs360 - Üniversite yaşamının tamamı tek platformda.">
+  <title>Kampüs360 | Üniversite Yaşam Platformu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">kampüs<span>360</span></a>
+    <nav>
+      <a href="#etkinlikler">Etkinlikler</a>
+      <a href="#hakkinda">Hakkında</a>
+      <a class="nav-cta" href="#etkinlikler">Keşfet</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ÜNİVERSİTE YAŞAMININ YENİ MERKEZİ</p>
+        <h1>Kampüs hayatını<br><span>tek yerde keşfet.</span></h1>
+        <p class="hero-text">Etkinlikleri keşfet, öğrenci topluluklarını tanı ve kampüste olup bitenlerden haberdar ol.</p>
+        <a class="primary-btn" href="#etkinlikler">Etkinlikleri keşfet <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Kampüs360 tanıtım görseli">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="art-card">
+          <div class="art-top"><span>● ● ●</span><span>kampüs360</span></div>
+          <div class="art-number">360°</div>
+          <div class="art-caption">Kampüsün her anı,<br>herkes için.</div>
+          <div class="art-bottom"><span>KEŞFET</span><span>BAĞLAN</span><span>PAYLAŞ</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" id="hakkinda">
+      <div><strong>Tek platform</strong><span>Dağınık duyurulara son</span></div>
+      <div><strong>Canlı etkinlikler</strong><span>Kampüste neler oluyor?</span></div>
+      <div><strong>Akıllı keşif</strong><span>İlgi alanlarına uygun içerikler</span></div>
+    </section>
+
+    <section class="events-section" id="etkinlikler">
+      <div class="section-heading">
+        <div><p class="eyebrow">KAMPÜSTE NELER OLUYOR?</p><h2>Yaklaşan etkinlikler</h2></div>
+        <span class="live-label"><i></i> Güncel liste</span>
+      </div>
+      <div class="event-grid">
+        {% for event in events %}
+        <article class="event-card">
+          <div class="event-meta"><span>{{ event.category or "Kampüs" }}</span><span>0{{ loop.index }}</span></div>
+          <h3>{{ event.title }}</h3>
+          <p>{{ event.description }}</p>
+          <div class="event-footer">
+            <span>⌖ {{ event.location }}</span>
+            <span>◷ {{ event.event_date }}</span>
+          </div>
+        </article>
+        {% else %}
+        <p>Henüz etkinlik bulunmuyor.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand" href="/">kampüs<span>360</span></a><p>Üniversite hayatının tamamı tek platformda.</p><small>© 2026 Kampüs360 — Öğrenci projesi</small></footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
