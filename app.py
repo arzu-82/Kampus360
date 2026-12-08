@@ -60,6 +60,19 @@ def index():
     return render_template("index.html", events=get_events(),
                            universities=UNIVERSITIES, sources=EVENT_SOURCES)
 
+@app.route("/hesap")
+def account():
+    return render_template("account.html",
+        supabase_url=os.getenv("SUPABASE_URL", ""),
+        supabase_key=os.getenv("SUPABASE_PUBLISHABLE_KEY", os.getenv("SUPABASE_KEY", "")),
+        universities=UNIVERSITIES)
+
+@app.route("/hesabim")
+def dashboard():
+    return render_template("dashboard.html",
+        supabase_url=os.getenv("SUPABASE_URL", ""),
+        supabase_key=os.getenv("SUPABASE_PUBLISHABLE_KEY", os.getenv("SUPABASE_KEY", "")))
+
 @app.route("/api/events")
 def api_events():
     return jsonify(get_events())
