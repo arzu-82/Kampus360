@@ -1,33 +1,35 @@
-# Kampüs360
+# Kampüs360 — Eskişehir Öğrenci Platformu
 
-Akıllı Üniversite Yaşam Platformu — Flask tabanlı başlangıç sürümü.
+Eskişehir'de öğrenim gören tüm üniversite öğrencilerine açık, ortak etkinlik ve kampüs yaşam platformu.
 
-## Özellikler
-- Dinamik ana sayfa
-- Etkinlik kartları
-- `/api/events` JSON uç noktası
-- `/health` yayın kontrol uç noktası
-- Supabase bağlantısı yapılandırıldığında etkinlikleri PostgreSQL'den okuma
-- Supabase henüz yapılandırılmadığında örnek etkinliklerle çalışma
+## Bu sürümde
+- Yenilenmiş, mobil uyumlu ana sayfa
+- Üniversiteye göre etkinlik filtreleme altyapısı
+- Anadolu Üniversitesi, Eskişehir Osmangazi Üniversitesi ve Eskişehir Teknik Üniversitesi resmî etkinlik kaynaklarına bağlantılar
+- Etkinlik kartlarında kaynak ve başvuru bağlantısı alanları
+- Flask JSON API: `/api/events`, `/api/universities`
+- Sağlık kontrolü: `/health`
+- Supabase etkinlik şeması ve kaynak kayıtları: `sql/schema.sql`
+
+## Resmî etkinlik kaynakları
+- Anadolu Üniversitesi: https://www.anadolu.edu.tr/etkinlikler
+- ESOGÜ: https://www.ogu.edu.tr/Web/
+- ESOGÜ SKS: https://sks.ogu.edu.tr/Etkinlik/Index
+- ESTÜ: https://eskisehir.edu.tr/tr/Etkinlik
 
 ## Yerelde çalıştırma
-1. Python 3.11 veya 3.12 kurun.
-2. Sanal ortam oluşturun: `python -m venv .venv`
-3. Windows'ta etkinleştirin: `.venv\\Scripts\\activate`
-4. Paketleri kurun: `pip install -r requirements.txt`
-5. `.env.example` dosyasını `.env` olarak kopyalayın.
-6. `python app.py` komutunu çalıştırın.
-7. `http://127.0.0.1:5000` adresini açın.
+```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+pip install -r requirements.txt
+python app.py
+```
 
-## GitHub ve Render
-- `.env` dosyasını GitHub'a yüklemeyin.
-- Render'da New + > Web Service ile GitHub deposunu bağlayın.
-- Build Command: `pip install -r requirements.txt`
-- Start Command: `gunicorn app:app`
-- Render Environment bölümünde `SECRET_KEY`, `SUPABASE_URL`, `SUPABASE_KEY` değerlerini tanımlayın.
+## Render
+Build: `pip install -r requirements.txt`
+Start: `gunicorn app:app`
 
-## Supabase
-`sql/schema.sql` dosyasındaki SQL'i Supabase SQL Editor'da çalıştırın. `SUPABASE_URL` ve `SUPABASE_KEY` değerlerini Render ortam değişkenlerine girin. Gizli anahtarları tarayıcıya veya GitHub deposuna koymayın.
+Render Environment Variables: `SECRET_KEY`, `SUPABASE_URL`, `SUPABASE_KEY`.
 
-## Not
-Bu başlangıç sürümünde etkinlik listeleme vardır. Üyelik, giriş, etkinlik kaydı, kulüp rolleri ve Gemini özellikleri sonraki geliştirme adımlarında eklenecektir.
+## Önemli geliştirme notu
+Bu commit resmî kaynak dizinini ve etkinlik verisi alanlarını hazırlar. Kaynak sayfaların otomatik taranması henüz etkin değildir; sayfa yapısı/izinleri doğrulanmadan etkinlikler otomatik içeri alınmaz. Etkinlik başvurusu, öğrenci hesabı ve yönetici onayı sonraki güvenli geliştirme adımlarıdır. Gerçek kullanıcı bilgisi toplamadan önce kimlik doğrulama, yetkilendirme, KVKK metinleri ve veritabanı politikaları tamamlanmalıdır.
