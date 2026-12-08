@@ -41,7 +41,8 @@ FALLBACK_EVENTS = [
 
 def get_events():
     """Önce Supabase'den etkinlikleri getirir; veri yoksa doğrulanmış başlangıç listesini gösterir."""
-    url, key = os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY")
+    url = os.getenv("SUPABASE_URL", "https://vewwftwelqkmlyfvpjwf.supabase.co")
+    key = os.getenv("SUPABASE_PUBLISHABLE_KEY", os.getenv("SUPABASE_KEY", "sb_publishable_k-rsZmphB7Z_cWzghO3kpg__ZS1z7rG"))
     if url and key:
         try:
             from supabase import create_client
@@ -58,7 +59,9 @@ def get_events():
 @app.route("/")
 def index():
     return render_template("index.html", events=get_events(),
-                           universities=UNIVERSITIES, sources=EVENT_SOURCES)
+                           universities=UNIVERSITIES, sources=EVENT_SOURCES,
+                           supabase_url=os.getenv("SUPABASE_URL", "https://vewwftwelqkmlyfvpjwf.supabase.co"),
+                           supabase_key=os.getenv("SUPABASE_PUBLISHABLE_KEY", os.getenv("SUPABASE_KEY", "sb_publishable_k-rsZmphB7Z_cWzghO3kpg__ZS1z7rG")))
 
 @app.route("/hesap")
 def account():
